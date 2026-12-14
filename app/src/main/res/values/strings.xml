@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">DuoControl</string>
+    <string name="accessibility_label">DuoControl Remote Input</string>
+    <string name="accessibility_description">Lets DuoControl perform taps and swipes on this device when you share control. You turn this on once, and only while you are sharing this device.</string>
+</resources>

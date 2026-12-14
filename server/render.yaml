@@ -1,0 +1,12 @@
+# One-click deploy on https://render.com (free tier).
+# New > Blueprint > point at this repo. Render runs the server below and gives
+# you a public https URL; use wss://<that-host> as the signaling server in the app.
+services:
+  - type: web
+    name: duocontrol-signal
+    runtime: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: node server.js
+    healthCheckPath: /
