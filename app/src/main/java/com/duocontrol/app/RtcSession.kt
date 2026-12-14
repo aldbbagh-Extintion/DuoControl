@@ -48,7 +48,7 @@ class RtcSession(
                 PeerConnection.ContinualGatheringPolicy.GATHER_CONTINUALLY
         }
 
-        pc = Rtc.factory.createPeerConnection(config, observer)
+        pc = Rtc.factory.createPeerConnection(config, makeObserver())
             ?: error("Failed to create PeerConnection")
 
         if (isController) {
@@ -169,7 +169,7 @@ class RtcSession(
 
     // ---- peer connection events -------------------------------------------
 
-    private val observer = object : PeerConnection.Observer {
+    private fun makeObserver() = object : PeerConnection.Observer {
         override fun onIceCandidate(candidate: IceCandidate) {
             signaling.send(
                 JSONObject()
