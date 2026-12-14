@@ -160,17 +160,22 @@ private fun HomeScreen() {
 
         Spacer(Modifier.height(4.dp))
         OutlinedButton(onClick = { showAdvanced = !showAdvanced }) {
-            Text(if (showAdvanced) "إخفاء إعداد TURN" else "إعداد TURN المتقدّم — TURN (advanced)")
+            Text(if (showAdvanced) "إخفاء إعداد TURN" else "إعداد TURN للاتصال عبر الجوال — TURN")
         }
         if (showAdvanced) {
-            OutlinedTextField(turnUrl, { turnUrl = it },
-                label = { Text("TURN url") }, singleLine = true,
-                modifier = Modifier.fillMaxWidth())
+            Text(
+                "للاتصال الموثوق عبر شبكات الجوال: أنشئ حساباً مجانياً على metered.ca،\n" +
+                    "وانسخ Username و Credential والصقهما هنا (العنوان معبّأ مسبقاً).",
+                style = MaterialTheme.typography.bodySmall
+            )
             OutlinedTextField(turnUser, { turnUser = it },
-                label = { Text("TURN user") }, singleLine = true,
+                label = { Text("TURN username (من metered.ca)") }, singleLine = true,
                 modifier = Modifier.fillMaxWidth())
             OutlinedTextField(turnPass, { turnPass = it },
-                label = { Text("TURN password") }, singleLine = true,
+                label = { Text("TURN credential") }, singleLine = true,
+                modifier = Modifier.fillMaxWidth())
+            OutlinedTextField(turnUrl, { turnUrl = it },
+                label = { Text("TURN urls (مفصولة بفواصل — متقدّم)") },
                 modifier = Modifier.fillMaxWidth())
         }
 

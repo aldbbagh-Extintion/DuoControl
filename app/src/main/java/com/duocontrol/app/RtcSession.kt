@@ -69,11 +69,19 @@ class RtcSession(
             PeerConnection.IceServer.builder("stun:stun.l.google.com:19302")
                 .createIceServer(),
             PeerConnection.IceServer.builder("stun:stun1.l.google.com:19302")
+                .createIceServer(),
+            PeerConnection.IceServer.builder("stun:stun.relay.metered.ca:80")
                 .createIceServer()
         )
-        if (prefs.turnUrl.isNotBlank()) {
+        // TURN relays this peer's media when a direct path is blocked. Added only
+        // when credentials are present. turnUrl may list several transports.
+        val turnUrls = prefs.turnUrl
+            .split(',', ' ', '\n')
+            .map { it.trim() }
+            .filter { it.isNotEmpty() }
+        if (turnUrls.isNotEmpty() && prefs.turnUser.isNotBlank() && prefs.turnPass.isNotBlank()) {
             servers.add(
-                PeerConnection.IceServer.builder(prefs.turnUrl)
+                PeerConnection.IceServer.builder(turnUrls)
                     .setUsername(prefs.turnUser)
                     .setPassword(prefs.turnPass)
                     .createIceServer()

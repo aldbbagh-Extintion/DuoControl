@@ -27,12 +27,19 @@ class Prefs(context: Context) {
         set(v) = sp.edit().putString("turnPass", v.trim()).apply()
 
     companion object {
-        // Set this to your deployed signaling server (see server/ and README).
+        // Your deployed signaling server. Matches server/render.yaml's service
+        // name, so a one-click Render deploy usually lands on exactly this URL.
         const val DEFAULT_SERVER = "wss://duocontrol-signal.onrender.com"
 
-        // Free public TURN relay (OpenRelay). Replace with your own for reliability.
-        const val DEFAULT_TURN_URL = "turn:openrelay.metered.ca:80"
-        const val DEFAULT_TURN_USER = "openrelayproject"
-        const val DEFAULT_TURN_PASS = "openrelayproject"
+        // Metered's live TURN host, all transports (works through strict NAT/
+        // firewalls via TCP/TLS on 443). TURN is only used once you paste your
+        // free Metered username/credential below; until then it's STUN-only.
+        const val DEFAULT_TURN_URL =
+            "turn:global.relay.metered.ca:80," +
+                "turn:global.relay.metered.ca:443," +
+                "turn:global.relay.metered.ca:443?transport=tcp," +
+                "turns:global.relay.metered.ca:443?transport=tcp"
+        const val DEFAULT_TURN_USER = ""
+        const val DEFAULT_TURN_PASS = ""
     }
 }

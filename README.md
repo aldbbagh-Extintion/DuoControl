@@ -36,14 +36,20 @@ internet. You see the other phone's screen and drive it with taps and swipes.
 
 ## التشغيل / Setup
 
-### 1) انشر سيرفر الـsignaling (مرة واحدة)
+### 1) انشر سيرفر الـsignaling (ضغطة واحدة، مجاني)
 
-مجلد [`server/`](server/) فيه سيرفر صغير. أسهل طريقة مجانية:
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/aldbbagh-Extintion/DuoControl)
 
-1. ادخل [render.com](https://render.com) → **New → Blueprint** → اختر هذا الريبو
-   (فيه [`server/render.yaml`](server/render.yaml)).
-2. رح يعطيك رابط مثل `https://duocontrol-signal.onrender.com`.
-3. في التطبيق، حقل **السيرفر** اكتبه كـ `wss://duocontrol-signal.onrender.com`.
+1. اضغط الزر فوق → سجّل دخول Render (عبر GitHub) → **Apply**. يقرأ
+   [`render.yaml`](render.yaml) وينشئ السيرفر تلقائياً.
+2. الاسم الافتراضي `duocontrol-signal`، فالرابط عادةً
+   `https://duocontrol-signal.onrender.com` — وهو **نفس** الافتراضي داخل
+   التطبيق، يعني غالباً بتشتغل بدون ما تغيّر شي.
+3. لو طلع الاسم مختلف (محجوز)، انسخ رابط السيرفر من Render واكتبه بخانة
+   **السيرفر** بالتطبيق كـ `wss://<الرابط>`.
+
+> الخطة المجانية على Render تنام بعد ~15 دقيقة خمول؛ أول اتصال بيوقظها خلال
+> ~50 ثانية. طبيعي.
 
 تشغيل محلي للتجربة على نفس الشبكة:
 ```bash
@@ -69,8 +75,11 @@ cd server && npm install && npm start   # ws://<ip-الكمبيوتر>:8080
   ما في طريقة لتجاوزها بدون روت أو جهاز سيستم. يشتغل والشاشة شغّالة.
 - **بدون صلاحيات إطلاقاً:** غير ممكن تقنياً — التحكم يتطلب إمكانية الوصول،
   والشاشة تتطلب موافقة `MediaProjection`. الموافقة لمرة واحدة فقط.
-- **TURN المجاني** (OpenRelay) قد يكون غير مستقر؛ للأفضل استخدم TURN خاص فيك
-  (مثلاً coturn أو حساب metered.ca) من إعداد TURN المتقدّم بالتطبيق.
+- **TURN للاتصال عبر الجوال:** الـSTUN وحده يكفي لكثير من الحالات. لو الجهازان
+  خلف شبكات جوال صارمة (CGNAT)، فعّل TURN: أنشئ حساباً مجانياً على
+  [metered.ca](https://www.metered.ca/tools/openrelay/) → انسخ **Username** و
+  **Credential** → التطبيق → «إعداد TURN» → الصقهما (العنوان معبّأ مسبقاً على
+  كل المنافذ 80/443/TLS). الخطة المجانية ~0.5GB/شهر تكفي للتجربة.
 - الدوران/تغيير الاتجاه على جهاز الـhost قد يحتاج إعادة اتصال.
 
 ---
