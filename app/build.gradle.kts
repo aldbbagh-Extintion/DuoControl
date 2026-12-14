@@ -14,6 +14,13 @@ android {
         targetSdk = 34
         versionCode = 1
         versionName = "1.0"
+
+        // Ship only the ARM libraries real phones use (covers Huawei P8 Lite
+        // 2018 and Infinix Note 11s). Drops x86/x86_64 emulator libs, roughly
+        // halving the APK with zero change to features or performance.
+        ndk {
+            abiFilters += listOf("arm64-v8a", "armeabi-v7a")
+        }
     }
 
     buildTypes {
