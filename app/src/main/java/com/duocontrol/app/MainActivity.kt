@@ -56,6 +56,7 @@ private fun HomeScreen() {
 
     var server by remember { mutableStateOf(prefs.serverUrl) }
     var room by remember { mutableStateOf(prefs.room) }
+    var token by remember { mutableStateOf(prefs.token) }
     var showAdvanced by remember { mutableStateOf(false) }
     var turnUrl by remember { mutableStateOf(prefs.turnUrl) }
     var turnUser by remember { mutableStateOf(prefs.turnUser) }
@@ -69,7 +70,7 @@ private fun HomeScreen() {
     ) { result ->
         val data = result.data
         if (result.resultCode == android.app.Activity.RESULT_OK && data != null) {
-            saveAll(prefs, server, room, turnUrl, turnUser, turnPass)
+            saveAll(prefs, server, room, token, turnUrl, turnUser, turnPass)
             ScreenCaptureService.start(context, data, room.trim())
         }
     }
@@ -105,11 +106,18 @@ private fun HomeScreen() {
             singleLine = true,
             modifier = Modifier.fillMaxWidth()
         )
+        OutlinedTextField(
+            value = token,
+            onValueChange = { token = it },
+            label = { Text("كلمة سر السيرفر — Server token") },
+            singleLine = true,
+            modifier = Modifier.fillMaxWidth()
+        )
 
         Button(
             onClick = {
                 if (room.isBlank()) return@Button
-                saveAll(prefs, server, room, turnUrl, turnUser, turnPass)
+                saveAll(prefs, server, room, token, turnUrl, turnUser, turnPass)
                 context.startActivity(
                     Intent(context, ControllerActivity::class.java)
                         .putExtra(ControllerActivity.EXTRA_ROOM, room.trim())
@@ -189,11 +197,12 @@ private fun HomeScreen() {
 }
 
 private fun saveAll(
-    prefs: Prefs, server: String, room: String,
+    prefs: Prefs, server: String, room: String, token: String,
     turnUrl: String, turnUser: String, turnPass: String
 ) {
     prefs.serverUrl = server
     prefs.room = room
+    prefs.token = token
     prefs.turnUrl = turnUrl
     prefs.turnUser = turnUser
     prefs.turnPass = turnPass

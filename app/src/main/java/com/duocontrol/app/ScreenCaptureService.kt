@@ -85,6 +85,7 @@ class ScreenCaptureService : Service() {
             url = prefs.serverUrl,
             room = room,
             role = "host",
+            token = prefs.token,
             listener = object : SignalingClient.Listener {
                 override fun onOpen() { status.value = "Waiting for controller…" }
                 override fun onPeerJoined() { status.value = "Controller connected" }

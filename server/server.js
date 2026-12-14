@@ -3,9 +3,21 @@
 // No media passes through here; it only brokers the handshake.
 
 const http = require("http");
+const crypto = require("crypto");
 const { WebSocketServer } = require("ws");
 
 const PORT = process.env.PORT || 8080;
+
+// Optional shared secret. When set (recommended), a client must send a matching
+// `token` in its join message or it is rejected. Unset = open (dev only).
+const AUTH_TOKEN = process.env.AUTH_TOKEN || "";
+
+function safeEqual(a, b) {
+  const ab = Buffer.from(String(a));
+  const bb = Buffer.from(String(b));
+  if (ab.length !== bb.length) return false;
+  return crypto.timingSafeEqual(ab, bb);
+}
 
 const server = http.createServer((req, res) => {
   res.writeHead(200, { "Content-Type": "text/plain" });
@@ -37,6 +49,11 @@ wss.on("connection", (ws) => {
     }
 
     if (msg.type === "join") {
+      if (AUTH_TOKEN && !safeEqual(msg.token || "", AUTH_TOKEN)) {
+        send(ws, { type: "unauthorized" });
+        ws.close(1008, "unauthorized");
+        return;
+      }
       const room = String(msg.room || "").trim();
       if (!room) return;
       const set = peersOf(room);

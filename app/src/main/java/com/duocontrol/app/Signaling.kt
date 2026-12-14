@@ -17,6 +17,7 @@ class SignalingClient(
     private val url: String,
     private val room: String,
     private val role: String, // "controller" | "host"
+    private val token: String,
     private val listener: Listener
 ) {
     interface Listener {
@@ -43,6 +44,7 @@ class SignalingClient(
                     .put("type", "join")
                     .put("room", room)
                     .put("role", role)
+                    .put("token", token)
                 webSocket.send(join.toString())
                 listener.onOpen()
             }
@@ -54,6 +56,7 @@ class SignalingClient(
                         "peer-joined" -> listener.onPeerJoined()
                         "peer-left" -> listener.onPeerLeft()
                         "full" -> listener.onRoomFull()
+                        "unauthorized" -> listener.onClosed("Wrong server token")
                         "offer", "answer", "candidate" ->
                             listener.onSignal(json.getString("type"), json)
                         else -> Log.d(TAG, "ignored message: $text")

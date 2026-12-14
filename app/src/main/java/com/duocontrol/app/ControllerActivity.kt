@@ -89,6 +89,7 @@ private fun ControllerScreen(room: String) {
             url = prefs.serverUrl,
             room = room,
             role = "controller",
+            token = prefs.token,
             listener = object : SignalingClient.Listener {
                 override fun onOpen() { status = "Joined room, waiting for device…" }
                 override fun onPeerJoined() {

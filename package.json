@@ -1,0 +1,21 @@
+{
+  "name": "duocontrol",
+  "version": "1.0.0",
+  "description": "تطبيق أندرويد للتحكّم بجهازك الثاني عن بُعد عبر الإنترنت (P2P / WebRTC) — تشوف شاشة الجهاز الثاني وتتحكّم فيه نقر/سحب، زي فكرة RustDesk لكن بين موبايلين.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aldbbagh-Extintion/DuoControl.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aldbbagh-Extintion/DuoControl/issues"
+  },
+  "homepage": "https://github.com/aldbbagh-Extintion/DuoControl#readme"
+}

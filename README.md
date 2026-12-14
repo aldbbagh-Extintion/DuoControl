@@ -51,6 +51,13 @@ internet. You see the other phone's screen and drive it with taps and swipes.
 > الخطة المجانية على Render تنام بعد ~15 دقيقة خمول؛ أول اتصال بيوقظها خلال
 > ~50 ثانية. طبيعي.
 
+#### كلمة سر السيرفر (token) — تمنع أي غريب من الاتصال
+
+Render يولّد سراً عشوائياً تلقائياً (`AUTH_TOKEN` في [`render.yaml`](render.yaml)).
+بعد النشر: افتح السيرفر في Render → تبويب **Environment** → انسخ قيمة
+`AUTH_TOKEN` → والصقها بخانة **«كلمة سر السيرفر»** في التطبيق على **الموبايلين**.
+بدونها السيرفر يرفض الاتصال. (لو تركت `AUTH_TOKEN` فاضي، السيرفر مفتوح — للتجربة فقط.)
+
 تشغيل محلي للتجربة على نفس الشبكة:
 ```bash
 cd server && npm install && npm start   # ws://<ip-الكمبيوتر>:8080

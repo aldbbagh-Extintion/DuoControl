@@ -14,6 +14,10 @@ class Prefs(context: Context) {
         get() = sp.getString("room", "") ?: ""
         set(v) = sp.edit().putString("room", v.trim()).apply()
 
+    var token: String
+        get() = sp.getString("token", "") ?: ""
+        set(v) = sp.edit().putString("token", v.trim()).apply()
+
     var turnUrl: String
         get() = sp.getString("turnUrl", DEFAULT_TURN_URL) ?: DEFAULT_TURN_URL
         set(v) = sp.edit().putString("turnUrl", v.trim()).apply()

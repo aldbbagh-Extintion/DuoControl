@@ -11,3 +11,9 @@ services:
     buildCommand: npm install
     startCommand: node server.js
     healthCheckPath: /
+    envVars:
+      # Render generates a strong random secret. Read it from the service's
+      # Environment tab and paste it into the app's "Server token" field on
+      # both phones. Rejects any client that doesn't know it.
+      - key: AUTH_TOKEN
+        generateValue: true
