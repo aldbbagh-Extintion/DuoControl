@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DuoControl — تفعيل الأمان خطوة بخطوة</title>
+<meta name="claude:search" content="دليل مصوّر لتفعيل الأمان في تطبيق DuoControl للتحكم عن بعد بين موبايلين. يشرح نسخ كلمة سر السيرفر AUTH_TOKEN من لوحة Render ولصقها في التطبيق على الجهازين، وتنزيل الـAPK، واختيار رمز غرفة قوي. صفحة عربية RTL فيها رسوم توضيحية لكل خطوة.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0B1221; --card:#131c30; --card2:#0f1626; --line:#243049;
+    --ink:#eef2fb; --mut:#9aa7c2; --blue:#2F6BFF; --green:#19C37D;
+    --warn:#ffcf5c;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:"IBM Plex Sans Arabic",system-ui,sans-serif;
+    line-height:1.7; -webkit-text-size-adjust:100%;
+  }
+  .wrap{max-width:720px; margin:0 auto; padding:22px 16px 60px}
+  header{text-align:center; padding:14px 0 6px}
+  .logo{display:inline-flex; gap:10px; align-items:center; margin-bottom:8px}
+  h1{font-size:25px; margin:6px 0 4px; font-weight:700}
+  .sub{color:var(--mut); font-size:15px; margin:0 0 6px}
+  .lead{
+    background:linear-gradient(180deg,#14203a,#101829);
+    border:1px solid var(--line); border-radius:16px; padding:14px 16px;
+    font-size:14.5px; color:#cfd8ec; margin:14px 0 26px
+  }
+  .lead b{color:var(--green)}
+  .step{
+    background:var(--card); border:1px solid var(--line); border-radius:18px;
+    padding:18px 16px 16px; margin:0 0 18px; position:relative; overflow:hidden
+  }
+  .num{
+    position:absolute; inset-inline-start:0; inset-block-start:0;
+    width:40px; height:40px; border-end-end-radius:14px;
+    background:var(--blue); color:#fff; font-weight:700; font-size:18px;
+    display:flex; align-items:center; justify-content:center
+  }
+  .step h2{font-size:18px; margin:4px 0 10px; padding-inline-start:48px; min-height:34px; display:flex; align-items:center}
+  .step p{margin:8px 2px; font-size:14.5px; color:#d4dcf0}
+  .pill{display:inline-block; background:#1d2740; border:1px solid var(--line); border-radius:8px; padding:1px 8px; font-size:13px; color:#cfe0ff; font-family:ui-monospace,monospace; direction:ltr}
+  .mock{width:100%; display:block; border-radius:12px; margin:6px 0 4px; border:1px solid var(--line); background:var(--card2)}
+  .tip{background:#1a1606; border:1px solid #4a3c10; color:#ffe6a3}
+  .tip .num{background:var(--warn); color:#2a2100}
+  .hl{color:var(--green); font-weight:600}
+  .warnbox{background:#2a1414; border:1px solid #5a2630; border-radius:14px; padding:12px 14px; font-size:14px; color:#ffd7da; margin:4px 0 22px}
+  .foot{text-align:center; color:var(--mut); font-size:12.5px; margin-top:26px}
+  code{background:#1d2740; padding:1px 6px; border-radius:6px; font-size:13px; direction:ltr; display:inline-block}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="logo">
+      <svg width="40" height="40" viewBox="0 0 108 108" aria-hidden="true">
+        <rect width="108" height="108" rx="24" fill="#0B1221"/>
+        <path fill="#fff" d="M38,30 h22 a6,6 0 0 1 6,6 v36 a6,6 0 0 1 -6,6 h-22 a6,6 0 0 1 -6,-6 v-36 a6,6 0 0 1 6,-6 z"/>
+        <path fill="#2F6BFF" d="M40,34 h18 a3,3 0 0 1 3,3 v34 a3,3 0 0 1 -3,3 h-18 a3,3 0 0 1 -3,-3 v-34 a3,3 0 0 1 3,-3 z"/>
+        <path fill="#fff" d="M54,42 h22 a6,6 0 0 1 6,6 v30 a6,6 0 0 1 -6,6 h-22 a6,6 0 0 1 -6,-6 v-30 a6,6 0 0 1 6,-6 z"/>
+        <path fill="#19C37D" d="M56,46 h18 a3,3 0 0 1 3,3 v28 a3,3 0 0 1 -3,3 h-18 a3,3 0 0 1 -3,-3 v-28 a3,3 0 0 1 3,-3 z"/>
+      </svg>
+      <strong style="font-size:20px">DuoControl</strong>
+    </div>
+    <h1>تفعيل الأمان — خطوة بخطوة</h1>
+    <p class="sub">كلمة سر السيرفر تمنع أي غريب من الاتصال بجهازك</p>
+  </header>
+
+  <div class="lead">
+    عندك أصلاً <b>تشفير طرف-لطرف</b> على الفيديو والتحكم. هالدليل بيضيف طبقة ثانية:
+    <b>كلمة سر (token)</b> لازم يعرفها الموبايلين، وأي حدا ما بيعرفها السيرفر برفضه.
+    خمس خطوات بس.
+  </div>
+
+  <!-- STEP 1 -->
+  <section class="step">
+    <div class="num">1</div>
+    <h2>استنى Render يعيد النشر</h2>
+    <svg class="mock" viewBox="0 0 400 150" role="img" aria-label="خدمة Render تعيد النشر ثم تصبح Live">
+      <rect x="0" y="0" width="400" height="150" rx="12" fill="#0f1626"/>
+      <rect x="16" y="16" width="368" height="30" rx="8" fill="#131c30"/>
+      <circle cx="32" cy="31" r="5" fill="#19C37D"/>
+      <text x="46" y="36" fill="#eef2fb" font-size="13" font-family="monospace" direction="ltr">duocontrol-signal</text>
+      <rect x="300" y="23" width="70" height="16" rx="8" fill="#15351f"/>
+      <text x="335" y="35" fill="#19C37D" font-size="11" text-anchor="middle">● Live</text>
+      <rect x="16" y="60" width="368" height="74" rx="8" fill="#131c30"/>
+      <text x="30" y="84" fill="#9aa7c2" font-size="12">Deploys</text>
+      <circle cx="34" cy="108" r="6" fill="#19C37D"/>
+      <text x="48" y="112" fill="#d4dcf0" font-size="12">Add shared-secret token… — Deployed</text>
+    </svg>
+    <p>بعد آخر تعديل، Render بيعيد النشر لحاله (دقيقة–دقيقتين) ويضيف السر. استنى
+    لين يصير <span class="hl">Live</span>.</p>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step">
+    <div class="num">2</div>
+    <h2>انسخ السر <span class="pill" style="margin-inline-start:8px">AUTH_TOKEN</span></h2>
+    <svg class="mock" viewBox="0 0 400 180" role="img" aria-label="تبويب Environment في Render وفيه AUTH_TOKEN وزر نسخ">
+      <rect x="0" y="0" width="400" height="180" rx="12" fill="#0f1626"/>
+      <!-- tabs -->
+      <text x="30" y="30" fill="#9aa7c2" font-size="12">Events</text>
+      <text x="90" y="30" fill="#9aa7c2" font-size="12">Logs</text>
+      <rect x="150" y="16" width="104" height="22" rx="6" fill="#1d2740"/>
+      <text x="202" y="31" fill="#2F6BFF" font-size="12" text-anchor="middle" font-weight="700">Environment</text>
+      <text x="300" y="30" fill="#9aa7c2" font-size="12">Settings</text>
+      <line x1="16" y1="46" x2="384" y2="46" stroke="#243049"/>
+      <!-- row -->
+      <rect x="16" y="66" width="368" height="46" rx="8" fill="#131c30" stroke="#2F6BFF"/>
+      <text x="30" y="85" fill="#cfe0ff" font-size="13" font-family="monospace" direction="ltr">AUTH_TOKEN</text>
+      <text x="30" y="103" fill="#9aa7c2" font-size="13" font-family="monospace" direction="ltr">a1B2c3••••••••••••••••••</text>
+      <!-- copy button -->
+      <rect x="300" y="76" width="70" height="26" rx="7" fill="#2F6BFF"/>
+      <text x="335" y="93" fill="#fff" font-size="12" text-anchor="middle">📋 Copy</text>
+      <text x="30" y="150" fill="#9aa7c2" font-size="12.5">افتح الخدمة ← تبويب Environment ← اضغط Copy جنب AUTH_TOKEN</text>
+    </svg>
+    <p>بلوحة Render: افتح <span class="pill">duocontrol-signal</span> ← تبويب
+    <span class="hl">Environment</span> ← اضغط <span class="hl">Copy</span> جنب
+    <span class="pill">AUTH_TOKEN</span>. (لو مخفي، فيه زر 👁 يظهره.)</p>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step">
+    <div class="num">3</div>
+    <h2>نزّل الـAPK الجديد</h2>
+    <svg class="mock" viewBox="0 0 400 120" role="img" aria-label="صفحة GitHub Releases وفيها DuoControl.apk للتنزيل">
+      <rect x="0" y="0" width="400" height="120" rx="12" fill="#0f1626"/>
+      <text x="30" y="34" fill="#eef2fb" font-size="13">Releases › latest › Assets</text>
+      <rect x="16" y="50" width="368" height="46" rx="8" fill="#131c30" stroke="#243049"/>
+      <text x="30" y="70" fill="#2F6BFF" font-size="13" font-family="monospace" direction="ltr">DuoControl.apk</text>
+      <text x="30" y="88" fill="#9aa7c2" font-size="12" direction="ltr">32 MB</text>
+      <circle cx="352" cy="73" r="15" fill="#19C37D"/>
+      <path d="M352 66 v10 M347 71 l5 5 l5 -5" stroke="#06220f" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    <p>على الموبايل، افتح رابط الـReleases ونزّل <span class="pill">DuoControl.apk</span>
+    وثبّته فوق القديم (فعّل «تثبيت من مصادر غير معروفة» لو طلب).</p>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step">
+    <div class="num">4</div>
+    <h2>الصق السر في التطبيق</h2>
+    <svg class="mock" viewBox="0 0 400 300" role="img" aria-label="شاشة التطبيق الرئيسية وخانة كلمة سر السيرفر مظللة">
+      <rect x="110" y="8" width="180" height="284" rx="22" fill="#0b1221" stroke="#243049" stroke-width="2"/>
+      <rect x="122" y="22" width="156" height="258" rx="12" fill="#fbfcff"/>
+      <text x="138" y="52" fill="#0b1221" font-size="16" font-weight="700">DuoControl</text>
+      <!-- room -->
+      <rect x="138" y="62" width="124" height="34" rx="7" fill="#fff" stroke="#c7cedd"/>
+      <text x="146" y="76" fill="#8a93a8" font-size="8">رمز الغرفة</text>
+      <text x="146" y="90" fill="#334455" font-size="10" direction="ltr">k9Xm2-pQ7w</text>
+      <!-- server -->
+      <rect x="138" y="100" width="124" height="30" rx="7" fill="#fff" stroke="#c7cedd"/>
+      <text x="146" y="119" fill="#334" font-size="9" direction="ltr">wss://duocontrol-signal…</text>
+      <!-- token highlighted -->
+      <rect x="135" y="134" width="130" height="34" rx="8" fill="#eafff4" stroke="#19C37D" stroke-width="2"/>
+      <text x="146" y="149" fill="#0b7a4b" font-size="9">كلمة سر السيرفر</text>
+      <text x="146" y="162" fill="#0b7a4b" font-size="10" font-family="monospace" direction="ltr">a1B2c3d4e5••••</text>
+      <!-- paste bubble -->
+      <rect x="196" y="120" width="70" height="22" rx="11" fill="#19C37D"/>
+      <text x="231" y="135" fill="#fff" font-size="10" text-anchor="middle">لصق 📋</text>
+      <!-- buttons -->
+      <rect x="138" y="178" width="124" height="28" rx="8" fill="#2F6BFF"/>
+      <text x="200" y="196" fill="#fff" font-size="10" text-anchor="middle">تحكّم بجهاز آخر</text>
+      <rect x="138" y="212" width="124" height="28" rx="8" fill="#2F6BFF"/>
+      <text x="200" y="230" fill="#fff" font-size="10" text-anchor="middle">اسمح بالتحكم بهذا الجهاز</text>
+    </svg>
+    <p>افتح التطبيق ← الصق السر بخانة <span class="hl">«كلمة سر السيرفر»</span>.
+    خلّي <span class="hl">عنوان السيرفر</span> زي ما هو، واكتب <span class="hl">رمز غرفة</span>
+    واحد مشترك.</p>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step">
+    <div class="num">5</div>
+    <h2>كرّر نفس الشي على الموبايل الثاني</h2>
+    <svg class="mock" viewBox="0 0 400 150" role="img" aria-label="موبايلان بنفس كلمة السر ونفس رمز الغرفة">
+      <rect x="70" y="20" width="90" height="110" rx="14" fill="#0b1221" stroke="#243049" stroke-width="2"/>
+      <rect x="78" y="30" width="74" height="90" rx="8" fill="#fbfcff"/>
+      <rect x="86" y="70" width="58" height="16" rx="5" fill="#eafff4" stroke="#19C37D"/>
+      <text x="115" y="56" fill="#334" font-size="9" text-anchor="middle">موبايلك</text>
+      <rect x="240" y="20" width="90" height="110" rx="14" fill="#0b1221" stroke="#243049" stroke-width="2"/>
+      <rect x="248" y="30" width="74" height="90" rx="8" fill="#fbfcff"/>
+      <rect x="256" y="70" width="58" height="16" rx="5" fill="#eafff4" stroke="#19C37D"/>
+      <text x="285" y="56" fill="#334" font-size="9" text-anchor="middle">الجهاز الثاني</text>
+      <path d="M170 75 h60" stroke="#19C37D" stroke-width="2.4" stroke-dasharray="4 4"/>
+      <text x="200" y="68" fill="#19C37D" font-size="10" text-anchor="middle">نفس السر</text>
+    </svg>
+    <p>نفس <span class="hl">السر</span> + نفس <span class="hl">رمز الغرفة</span> على الجهازين.
+    بدونها بيطلع <span class="pill" style="direction:ltr">Wrong server token</span>.</p>
+  </section>
+
+  <!-- TIP -->
+  <section class="step tip">
+    <div class="num">★</div>
+    <h2 style="color:#ffe6a3">طبقة حماية إضافية</h2>
+    <p style="color:#ffe6a3">خلّي رمز الغرفة <b>طويل وعشوائي</b> زي كلمة سر —
+    مثلاً <code>k9Xm2-pQ7w-Lz4Rt8</code> — مش <code>room1</code> أو <code>123</code>.
+    هيك عندك طبقتين: السر + رمز غرفة صعب التخمين.</p>
+  </section>
+
+  <div class="warnbox">
+    ⚠️ بمجرد ما Render يفعّل السر، أي تطبيق بدون السر الصح بينرفض. استخدم الـAPK
+    الجديد والصق السر على الجهازين قبل ما تجرّب.
+  </div>
+
+  <div class="foot">DuoControl · دليل الأمان · للاستخدام على أجهزتك الخاصة</div>
+
+</div>
+</body>
+</html>
